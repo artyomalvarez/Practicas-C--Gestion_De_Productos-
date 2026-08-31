@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Productmaniemeng/Productmaniemeng.csproj" />
+  <Project Path="TestProductManameg/TestProductManameg.csproj" />
+</Solution>
