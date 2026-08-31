@@ -4,6 +4,86 @@
 
 ---
 
+## 🚀 0. Inicialización desde Terminal (Minuto 0 al 15)
+
+Cuando tengas tu carpeta vacía de examen, abre la terminal y ejecuta estos comandos exactos en orden:
+
+```bash
+# 1. Inicializar Git y crear el .gitignore oficial de .NET
+git init
+dotnet new gitignore
+
+# 2. Crear la Solución (.sln) y el Proyecto de Consola (.csproj)
+# (Reemplaza 'Inventory' por el nombre del tema de tu examen)
+dotnet new sln -n InventorySystem
+dotnet new console -n InventoryApp
+
+# 3. Vincular el proyecto de consola a la solución
+dotnet sln add InventoryApp/InventoryApp.csproj
+
+# 4. Crear las 4 carpetas de la arquitectura
+mkdir -p InventoryApp/Models/Exceptions
+mkdir -p InventoryApp/Repositories
+mkdir -p InventoryApp/Services
+mkdir -p InventoryApp/UI
+
+# 5. Primer Commit de Git (¡Demuestra profesionalismo desde el inicio!)
+git add .
+git commit -m "feat: inicializacion de solucion y estructura de 4 capas"
+```
+
+> [!NOTE]
+> ### ✍️ Primeros Archivos de Código a Crear (Paso a Paso)
+>
+> Apenas termines los comandos de terminal, crea estos 2 archivos en `Models/`:
+>
+> **1. `Models/Product.cs` (Entidad principal con POO):**
+> ```csharp
+> namespace InventoryApp.Models;
+> 
+> public class Product
+> {
+>     // 1. Atributos con encapsulamiento
+>     public int Id { get; set; }
+>     public string Title { get; set; } = string.Empty;
+>     public double Price { get; set; }
+>     public string Description { get; set; } = string.Empty;
+>     public int Stock { get; set; }
+> 
+>     // 2. Constructor vacío
+>     public Product() { }
+> 
+>     // 3. Constructor con parámetros
+>     public Product(int id, string title, double price, string description, int stock)
+>     {
+>         Id = id;
+>         Title = title;
+>         Price = price;
+>         Description = description;
+>         Stock = stock;
+>     }
+> 
+>     // 4. Polimorfismo para formatear la salida en consola
+>     public override string ToString()
+>     {
+>         return $"[{Id}] {Title} | ${Price:F2} | Stock: {Stock} | {Description}";
+>     }
+> }
+> ```
+>
+> **2. `Models/Exceptions/ProductNotFoundException.cs` (Herencia de POO):**
+> ```csharp
+> namespace InventoryApp.Models.Exceptions;
+> 
+> // Hereda de Exception para crear una excepción específica del dominio
+> public class ProductNotFoundException : Exception
+> {
+>     public ProductNotFoundException(string message) : base(message) { }
+> }
+> ```
+
+---
+
 ## 🧠 1. La Fórmula Mental: ¿Cómo pensar ante cualquier enunciado?
 
 Cuando leas el enunciado del profesor, hazte estas **4 preguntas en orden**:
